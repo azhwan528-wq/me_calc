@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ماشین حساب حرفه‌ای</title>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #1a1a2e; font-family: 'Segoe able', sans-serif; margin: 0; }
+        .calc-container { background: #16213e; padding: 25px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.7); width: 320px; }
+        #display { width: 100%; height: 60px; font-size: 30px; text-align: left; margin-bottom: 20px; border: none; border-radius: 10px; padding: 10px; background: #0f3460; color: #e94560; box-sizing: border-box; direction: ltr; }
+        .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        button { padding: 20px; font-size: 20px; border: none; border-radius: 12px; cursor: pointer; background: #0f3460; color: white; transition: 0.3s; }
+        button:hover { background: #533483; }
+        .operator { background: #e94560; color: white; }
+        .operator:hover { background: #ff2e63; }
+        .equal { background: #27ae60; grid-column: span 2; }
+        .clear { background: #533483; grid-column: span 2; }
+    </style>
+</head>
+<body>
+
+<div class="calc-container">
+    <input type="text" id="display" readonly>
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="operator" onclick="append('/')">÷</button>
+        <button class="operator" onclick="append('*')">×</button>
+        
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('-')">-</button>
+        
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('+')">+</button>
+        
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="append('.')">.</button>
+        
+        <button onclick="append('0')" style="grid-column: span 2;">0</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+
+    function append(val) {
+        display.value += val;
+    }
+
+    function clearDisplay() {
+        display.value = '';
+    }
+
+    function calculate() {
+        try {
+            // eval در جاوااسکریپت محاسبات ریاضی را انجام می‌دهد
+            display.value = eval(display.value);
+        } catch (e) {
+            display.value = 'Error';
+            setTimeout(clearDisplay, 1500);
+        }
+    }
+</script>
+
+</body>
+</html>
+  
